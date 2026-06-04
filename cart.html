@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина | Cortex Repair</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --accent: #bc8cff;
+            --text: #c9d1d9;
+            --danger: #f85149;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .cart-container {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 { color: var(--accent); font-family: monospace; }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .remove-btn {
+            background: none;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .total-section {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .clear-btn { background: #30363d; color: white; }
+        .order-btn { background: var(--accent); color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="cart-container">
+    <h1>🛒 Выбранные услуги</h1>
+    <div id="cart-items-list">
+        </div>
+
+    <div class="total-section">
+        Итого: <span id="total-price">0</span> ₽
+    </div>
+
+    <div class="btn-group">
+        <button class="btn clear-btn" onclick="clearCart()">Очистить</button>
+        <a href="index.html" class="btn clear-btn">Назад</a>
+        <button class="btn order-btn" onclick="sendOrder()">Заказать</button>
+    </div>
+</div>
+
+<script>
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('cortex_cart')) || [];
+        const list = document.getElementById('cart-items-list');
+        const totalDisplay = document.getElementById('total-price');
+        
+        list.innerHTML = '';
+        let total = 0;
+
+        if (cart.length === 0) {
+            list.innerHTML = '<p style="font-style: italic; color: #8b949e;">Тут пока пусто... Начни добавлять услуги!</p>';
+        }
+
+        cart.forEach((item, index) => {
+            total += item.price;
+            list.innerHTML += `
+                <div class="cart-item">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <span style="color: var(--accent)">${item.price} ₽</span>
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${index})">Удалить</button>
+                </div>
+            `;
+        });
+
+        totalDisplay.innerText = total;
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem('cortex_cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('cortex_cart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    function clearCart() {
+        localStorage.removeItem('cortex_cart');
+        renderCart();
+    }
+
+    
+    function sendOrder() {
+    const cart = JSON.parse(localStorage.getItem('cortex_cart')) || [];
+    
+    if (cart.length === 0) {
+        alert('🛒 Корзина пуста!');
+        return;
+    }
+
+    // Просто переходим на страницу оформления
+    window.location.href = 'checkout.html';
+}
+
+    renderCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB-Разработка | Cortex Repair</title>
+    <style>
+ :root {
+    --bg: #0d1117;
+    --card-bg: #161b22;
+    --accent: #bc8cff; /* Тот самый фиолетовый */
+    --text: #c9d1d9;
+    --success: #2ea043;
+    --tg: #24A1DE;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Чтобы при росте карточки можно было скроллить */
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.main-card {
+    background: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 35px;
+    width: 100%;
+    max-width: 750px; /* Оптимальная ширина */
+    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+    box-sizing: border-box; /* ГЛАВНЫЙ ФИКС: паддинги не расширяют рамку */
+    display: block; /* Позволяет блоку расти вниз бесконечно */
+}
+
+h2 { 
+    font-size: 2rem; 
+    margin: 0 0 30px 0; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px;
+    color: #fff;
+}
+
+.dot { color: var(--accent); font-size: 1.5rem; }
+
+/* Блоки с услугами */
+.service-item {
+    margin-bottom: 25px;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.service-item strong { 
+    color: var(--accent); 
+    display: block; 
+    font-size: 1.2rem; 
+    margin-bottom: 5px;
+}
+
+/* Секция контактов */
+.contact-zone {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #30363d;
+    text-align: center;
+}
+
+.btn-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap; /* Если кнопки не влезут, они перенесутся */
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 14px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-call { background: var(--success); }
+.btn-tg { background: var(--tg); }
+
+.btn:hover { 
+    transform: translateY(-5px);
+    filter: brightness(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #8b949e;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover { color: var(--accent); }
+
+/* Адаптивность для мобилок */
+@media (max-width: 480px) {
+    .main-card { padding: 20px; }
+    h2 { font-size: 1.6rem; }
+    .btn { width: 100%; }
+}
+.contact-area {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #30363d;
+    text-align: center;
+}
+
+.contact-area h3 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-family: monospace;
+}
+
+.phone-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    border: 1px dashed #30363d;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    border-color: var(--accent);
+    background: rgba(188, 140, 255, 0.05);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.social-btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    flex: 1;
+    max-width: 180px;
+}
+
+.tg { background: #24A1DE; }
+.vk { background: #0077FF; }
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.extra-info {
+    color: #8b949e;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    background: #21262d;
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+}
+
+.status-msg {
+    font-size: 0.8rem;
+    color: #484f58;
+    font-style: italic;
+    margin-top: 20px;
+}
+/* Стили для таблицы цен и кнопок */
+.pricing-container {
+    margin: 30px 0;
+    overflow-x: auto; /* Чтобы на телефонах можно было скроллить таблицу */
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+}
+
+.price-table th, .price-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #30363d;
+}
+
+.price-table th {
+    background-color: rgba(188, 140, 255, 0.1);
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.add-to-cart {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.add-to-cart:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+.floating-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(188, 140, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-cart:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.cart-icon {
+    font-size: 24px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--accent);
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+}
+/* Стили для Пункта 24: FAQ */
+.faq-section {
+    margin-top: 40px;
+    text-align: left;
+}
+
+.faq-section h3 {
+    color: var(--accent);
+    font-family: monospace;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+}
+
+details {
+    background: rgba(188, 140, 255, 0.05);
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+details[open] {
+    border-color: var(--accent);
+    background: rgba(188, 140, 255, 0.1);
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+summary::after {
+    content: '▶';
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+details[open] summary::after {
+    transform: rotate(90deg);
+}
+
+details p {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #8b949e;
+    line-height: 1.5;
+}
+    </style>
+</head>
+<body>
+    <div class="faq-section">
+    <h3>FAQ: Сайты под ключ</h3>
+    <details>
+        <summary>Сколько времени занимает верстка?</summary>
+        <p>Простой лендинг — 2-3 дня. Сложные проекты с корзиной и базами данных — от одной недели.</p>
+    </details>
+    <details>
+        <summary>Сайт будет работать на телефонах?</summary>
+        <p>Обязательно. Я использую Mobile-First подход — сначала сайт идеально ложится на смартфоны, а потом на ПК.</p>
+    </details>
+</div>
+<a href="cart.html" class="floating-cart">
+    <span class="cart-icon">🛒</span>
+    <span id="cart-count" class="cart-badge">0</span>
+</a>
+    <div class="content-box">
+<div class="pricing-container">
+    <table class="price-table">
+        <thead>
+            <tr><th>Услуга</th><th>Цена</th><th>Действие</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Лендинг (одна страница)</td><td>5000 ₽</td><td><button class="add-to-cart" data-name="Лендинг" data-price="5000">В корзину</button></td></tr>
+            <tr><td>Сайт-визитка</td><td>3000 ₽</td><td><button class="add-to-cart" data-name="Визитка" data-price="3000">В корзину</button></td></tr>
+            <tr><td>Верстка по макету</td><td>2000 ₽</td><td><button class="add-to-cart" data-name="Верстка" data-price="2000">В корзину</button></td></tr>
+        </tbody>
+    </table>
+</div>
+        
+        <div class="contact-area">
+    <h3>Связаться со мной:</h3>
+    
+    <div class="phone-grid">
+        <a href="tel:+995591036625" class="contact-item">🇬🇪 +995 591 036 625</a>
+        <a href="tel:+79161747244" class="contact-item">🇷🇺 +7 (916) 174-72-44</a>
+    </div>
+
+    <div class="social-links">
+        <a href="https://t.me/miller_merser" target="_blank" class="social-btn tg">Telegram</a>
+        <a href="https://vk.ru/marksinichnikov" target="_blank" class="social-btn vk">ВКонтакте</a>
+    </div>
+
+    <div class="extra-info">
+        <span>👾 Discord: <strong>krokezzzsteamov</strong></span>
+    </div>
+    
+    <p class="status-msg">«МАКС» в процессе разработки... ⏳</p>
+</div>
+
+        <a href="index.html" class="back-link">← Вернуться на главную</a>
+    </div>
+    
+<script>
+    // Подгружаем корзину из памяти браузера или создаем пустую
+    let cart = JSON.parse(localStorage.getItem('cortex_cart')) || [];
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const item = {
+                name: button.dataset.name,
+                price: parseInt(button.dataset.price),
+                id: Date.now() // Уникальный ID для удаления из корзины потом
+            };
+            cart.push(item);
+            localStorage.setItem('cortex_cart', JSON.stringify(cart));
+            
+            // Маленькое уведомление вместо бесячего alert
+            button.innerText = 'Добавлено!';
+            button.style.background = '#bc8cff';
+            setTimeout(() => {
+                button.innerText = 'В корзину';
+                button.style.background = '#2ea043';
+            }, 1000);
+        });
+    });
+    function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cortex_cart')) || [];
+    const badge = document.getElementById('cart-count');
+    if (badge) {
+        badge.innerText = cart.length;
+    }
+}
+
+// Запускаем при загрузке страницы
+updateCartCount();
+
+// И не забудь вызвать updateCartCount() внутри обработчика клика кнопки "В корзину", 
+// чтобы цифра менялась сразу без перезагрузки!
+</script>
+</body>
+</html>

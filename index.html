@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortex Repair | Tech & Web</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --accent: #58a6ff;
+            --text: #c9d1d9;
+            --success: #238636;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 { 
+            font-family: monospace;
+            font-size: 3rem;
+            margin: 0;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .subtitle { color: #8b949e; margin-top: 10px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        /* Акцент на разработку сайтов */
+        .card.featured {
+            border: 1px solid #ae7fff;
+            background: linear-gradient(180deg, #161b22 0%, #1c1526 100%);
+        }
+
+        .card h3 { 
+            margin-top: 0; 
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        .card.featured h3 { color: #ae7fff; }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .service-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #21262d;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-list li::before {
+            content: "▹";
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .contact-btn {
+            display: block;
+            text-align: center;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+
+        .contact-btn:hover { background: #2ea043; }
+
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8b949e;
+        }
+  /* Пункт 47: Авто-тема и Пункт 6: Анимация рамок */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #ffffff;
+        --card-bg: #f6f8fa;
+        --text: #24292f;
+        --accent: #0969da;
+    }
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Эффект при наведении из пункта 9 */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+/* Пункт 6: Бегущая подсветка (упрощенная версия для начала) */
+.card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, var(--accent), transparent 30%);
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card:hover::after {
+    opacity: 0.5;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+#scroll-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--accent);
+    z-index: 9999;
+    transition: width 0.1s ease;
+}
+.floating-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(188, 140, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-cart:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.cart-icon {
+    font-size: 24px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--accent);
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+}
+    </style>
+</head>
+<body>
+
+    <div class="nav-icons">
+    <a href="reviews.html" style="text-decoration: none; color: var(--accent); font-family: monospace; font-weight: bold; margin-right: 20px; font-size: 0.9rem;">
+        // ОТЗЫВЫ
+    </a>
+
+    <a href="cart.html" style="text-decoration: none; position: relative;">
+        <span style="font-size: 1.5rem;">🛒</span>
+        <span id="cart-count" style="position: absolute; top: -10px; right: -10px; background: var(--success); color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.8rem;">0</span>
+    </a>
+</div>
+
+    <a href="cart.html" class="floating-cart">
+    <span class="cart-icon">🛒</span>
+    <span id="cart-count" class="cart-badge">0</span>
+</a>
+<div id="scroll-indicator"></div>
+
+    <div class="container">
+        <header>
+            <h1>CORTEX REPAIR</h1>
+            <p class="subtitle">Hardware Service & Web Development</p>
+        </header>
+
+       <div class="grid">
+    <a href="hardware.html" style="text-decoration: none; color: inherit;">
+        <div class="card">
+            <h3>🛠️ Железо и ОС</h3>
+            <ul class="service-list">
+                <li>Сборка и апгрейд ПК</li>
+                <li>Чистка и замена термопасты</li>
+                <li>Установка Windows / Linux</li>
+                <li>Оптимизация под задачи</li>
+            </ul>
+        </div>
+    </a>
+
+    <a href="web.html" style="text-decoration: none; color: inherit;">
+        <div class="card featured">
+            <h3>🌐 WEB-Разработка</h3>
+            <p>Создание современных сайтов под ключ:</p>
+            <ul class="service-list">
+                <li>Лендинги и визитки</li>
+                <li>Сайты-портфолио</li>
+                <li>Верстка по макетам</li>
+                <li>Посадка на хостинг</li>
+            </ul>
+        </div>
+    </a>
+
+    <a href="automation.html" style="text-decoration: none; color: inherit;">
+        <div class="card">
+            <h3>🤖 Автоматизация</h3>
+            <ul class="service-list">
+                <li>Разработка Discord-ботов</li>
+                <li>Скрипты на заказ</li>
+                <li>Настройка серверов</li>
+            </ul>
+        </div>
+    </a>
+</div>
+    </div>
+
+  <section id="deployment-map" style="padding: 40px 20px; text-align: center;">
+    <h2 style="color: var(--accent); font-family: monospace; margin-bottom: 25px;">
+        // DEPLOYMENT_MAP_V1.0
+    </h2>
+    
+    <div style="
+        max-width: 900px; 
+        margin: 0 auto; 
+        border: 1px solid var(--border); 
+        border-radius: 12px; 
+        overflow: hidden; 
+        box-shadow: 0 0 20px rgba(188, 140, 255, 0.15);
+        background: #161b22;
+    ">
+        <style>
+            [class*="ymaps-2"][class*="-map"] {
+                border-radius: 12px !important;
+                overflow: hidden !important;
+            }
+        </style>
+
+        <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A0c7bbc92eb3022061ec39669babba0470ab9cd35fcdf89dd4f07da280dc91e46&amp;width=100%&amp;height=450&amp;lang=ru_RU&amp;scroll=true"></script>
+    </div>
+
+    <div style="
+        margin-top: 25px; 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+        gap: 15px; 
+        font-size: 0.85rem; 
+        font-family: monospace; 
+        text-align: left;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 15px;
+        background: #161b22;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    ">
+        <div style="color: #3fb950;">● ЗЕЛЕНЫЙ: Бесплатный экстренный вызов</div>
+        <div style="color: #ecc94b;">● ЖЕЛТЫЙ: Обычный вызов (0₽)</div>
+        <div style="color: #4da6ff;">● ГОЛУБОЙ: Доставка / Выезд (+100₽)</div>
+        <div style="color: #ed8936;">● ОРАНЖЕВЫЙ: Доставка / Выезд (+200₽)</div>
+        <div style="color: #f85149;">● КРАСНЫЙ: Дальняя зона (+300₽)</div>
+        <div style="color: #8b949e;">● СЕРЫЙ: Ближний рубеж (+50₽)</div>
+    </div>
+
+    <div style="margin-top: 15px; font-family: monospace; font-size: 0.8rem; color: #8e6f57;">
+        <span>● КОРИЧНЕВЫЙ:</span> [ОЗЕРО] // <span style="font-style: italic;">А рыбки в компик не играют...</span>
+    </div>
+</section>
+
+
+
+
+    <section style="padding: 40px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+    <div style="text-align: center; border: 1px solid var(--border); padding: 20px; border-radius: 12px;">
+        <div style="font-size: 2rem; margin-bottom: 10px;">🛡️</div>
+        <h3 style="color: var(--accent); font-family: monospace;">ГАРАНТИЯ</h3>
+        <p style="font-size: 0.9rem;">Официальный протокол поддержки на все работы до 30 дней.</p>
+    </div>
+    <div style="text-align: center; border: 1px solid var(--border); padding: 20px; border-radius: 12px;">
+        <div style="font-size: 2rem; margin-bottom: 10px;">⚡</div>
+        <h3 style="color: var(--accent); font-family: monospace;">СКОРОСТЬ</h3>
+        <p style="font-size: 0.9rem;">Чистка и настройка в день обращения. Сборка за 24 часа.</p>
+    </div>
+    <div style="text-align: center; border: 1px solid var(--border); padding: 20px; border-radius: 12px;">
+        <div style="font-size: 2rem; margin-bottom: 10px;">💎</div>
+        <h3 style="color: var(--accent); font-family: monospace;">КАЧЕСТВО</h3>
+        <p style="font-size: 0.9rem;">Использую термопасту топового уровня (DeepCool Z3) и кабель-менеджмент.</p>
+    </div>
+</section>
+
+    <footer>
+        <p>2026 // Cortex Repair Terminal // Built on Acer XC-830</p>
+    </footer>
+<script>
+
+    
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        document.getElementById("scroll-indicator").style.width = scrolled + "%";
+    };
+    function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cortex_cart')) || [];
+    const badge = document.getElementById('cart-count');
+    if (badge) {
+        badge.innerText = cart.length;
+    }
+}
+
+// Запускаем при загрузке страницы
+updateCartCount();
+
+// И не забудь вызвать updateCartCount() внутри обработчика клика кнопки "В корзину", 
+// чтобы цифра менялась сразу без перезагрузки!
+</script>
+</body>
+</html>

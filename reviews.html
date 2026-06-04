@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы | Cortex Repair</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --accent: #bc8cff;
+            --text: #c9d1d9;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .reviews-container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .header-box {
+            border: 2px solid var(--accent);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: var(--card-bg);
+        }
+
+        h1 {
+            color: var(--accent);
+            font-family: monospace;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(188, 140, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .review-img-link {
+            display: block;
+            margin: 15px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+
+        .review-img-link img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: opacity 0.3s;
+        }
+
+        .review-img-link:hover img {
+            opacity: 0.8;
+        }
+
+        .status-tag {
+            display: inline-block;
+            background: rgba(188, 140, 255, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent);
+            text-decoration: none;
+            font-family: monospace;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .review-card {
+    background: var(--card-bg);
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex; /* Выстраиваем в ряд */
+    gap: 20px;     /* Отступ между фото и текстом */
+    align-items: center; /* Центрируем по вертикали */
+    transition: all 0.3s ease;
+}
+
+/* Стили для квадратного фото */
+.review-photo-wrapper {
+    flex-shrink: 0; /* Чтобы фото не сжималось */
+    width: 120px;   /* Размер квадрата */
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--accent);
+}
+
+.review-photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Чтобы картинка заполнила квадрат без искажений */
+}
+
+/* Контент справа */
+.review-content-right {
+    flex: 1; /* Занимает всё оставшееся место */
+    display: flex;
+    flex-direction: column;
+}
+
+.review-text-quote {
+    font-style: italic;
+    color: #fff;
+    margin: 10px 0;
+    line-height: 1.4;
+}
+
+/* Для мобилок — чтобы в столбик выстраивалось */
+@media (max-width: 600px) {
+    .review-card { flex-direction: column; text-align: center; }
+    .review-photo-wrapper { width: 150px; height: 150px; }
+}
+
+/* Добавь это в <style> */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Две колонки */
+    gap: 20px; /* Отступ между карточками */
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.mini-review-card {
+    background: var(--card-bg);
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column; /* Контент друг под другом */
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.mini-review-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px rgba(188, 140, 255, 0.2);
+}
+
+.mini-photo {
+    width: 100%;
+    height: 150px; /* Фиксированная высота для аккуратности */
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #30363d;
+}
+
+.mini-text {
+    /* Стандартное свойство (уже поддерживается почти везде) */
+    line-clamp: 4; 
+    
+    /* Старые Webkit-свойства для Safari и Chrome */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    
+    /* Запасной вариант для совсем древних систем */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+    /* Оформление текста */
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #c9d1d9;
+    font-style: italic;
+    margin-top: 5px;
+}
+    </style>
+</head>
+<body>
+
+<div class="reviews-grid">
+    
+    <div class="mini-review-card">
+        <img src="https://i.ibb.co/RGB4BN4T/5206675607998108441.jpg" class="mini-photo">
+        <div style="font-family: monospace; color: var(--accent); font-size: 0.8rem;">@Lero4ka</div>
+        <div class="mini-text">""" Собрали мне ПК я вообще в восторге. Всё аккуратно уложено, кабели не торчат,
+             корпус выглядит очень красиво, особенно с подсветкой. Компьютер работает тихо, запускается быстро,
+              игры и программы летают без лагов. Во время сборки всё объясняли 
+              простым языком, помогли с настройкой и ответили на все вопросы. 
+              Видно, что человек реально шарит и делает не на отвали,
+               а как для себя. Очень довольна результатом, рекомендую"""</div>
+        <div style="font-size: 10px; color: #8b949e;">ID: PX-5201</div>
+    </div>
+
+    <div class="mini-review-card">
+        <div style="height: 150px; background: #0d1117; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #30363d;">NO_IMAGE</div>
+        <div style="font-family: monospace; color: var(--accent); font-size: 0.8rem;">@тут вообще имя аккаунта</div>
+        <div class="mini-text">"Вакантно."</div>
+        <div style="font-size: 10px; color: #8b949e;">ID: PX-5202</div>
+    </div>
+
+    <div class="mini-review-card">
+        <div style="height: 150px; background: #0d1117; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #30363d;">NO_IMAGE</div>
+        <div style="font-family: monospace; color: var(--accent); font-size: 0.8rem;">@а ведь тут мог быть, ты но ты не заказываешь</div>
+        <div class="mini-text">"Вакантно но ты можешь это исправить"</div>
+        <div style="font-size: 10px; color: #8b949e;">ID: PX-5203</div>
+    </div>
+
+    <div class="mini-review-card">
+        <div style="height: 150px; background: #0d1117; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #30363d;">NO_IMAGE</div>
+        <div style="font-family: monospace; color: var(--accent); font-size: 0.8rem;">@пока никого</div>
+        <div class="mini-text">"Вакантно"</div>
+        <div style="font-size: 10px; color: #8b949e;">ID: PX-5204</div>
+    </div>
+<nav style="width: 100%; max-width: 1000px; padding: 20px 0; display: flex; justify-content: flex-start;">
+    <a href="index.html" style="text-decoration: none; color: var(--accent); font-family: monospace; font-weight: bold; font-size: 0.9rem;">
+        < [ RETURN_TO_BASE ]
+    </a>
+</nav>
+</div>
+</body>
+</html>

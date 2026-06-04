@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | Cortex Repair</title>
+    <style>
+        /* ОСНОВНЫЕ ЦВЕТА И ШРИФТЫ */
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --accent: #bc8cff;
+            --text: #c9d1d9;
+            --border: #30363d;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* КОНТЕЙНЕР ДОКУМЕНТА */
+        .legal-container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+
+        /* КНОПКА НАЗАД */
+        .nav-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: 0.2s;
+        }
+        .nav-link:hover { opacity: 0.7; }
+
+        /* ЗАГОЛОВКИ */
+        h1 {
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .section-block {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #fff;
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: ">>";
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        /* ТЕКСТОВЫЕ БЛОКИ */
+        p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .list-style {
+            padding-left: 20px;
+            list-style: none;
+        }
+
+        .list-style li {
+            position: relative;
+            margin-bottom: 10px;
+            padding-left: 15px;
+        }
+
+        .list-style li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ФУТЕР СТРАНИЦЫ */
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #8b949e;
+        }
+
+        /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+        @media (max-width: 600px) {
+            .legal-container { padding: 25px; }
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="legal-container">
+        <a href="index.html" class="nav-link">< [ RETURN_TO_BASE ]</a>
+
+        <h1>// LEGAL_PROTOCOL_V1</h1>
+
+        <div class="section-block">
+            <h2>SECTION_01: GENERAL</h2>
+            <pre>Cortex Repair — это частный технический сервис,
+                 специализирующийся на высокоточной сборке, 
+                 обслуживании и программной оптимизации персональных компьютеров.
+                  Настоящие условия являются публичным соглашением. 
+                  Оформляя заказ на сайте или передавая оборудование мастеру,
+                   вы автоматически подтверждаете свое согласие с данным регламентом.
+                    Мы работаем на результат и ценим прозрачность отношений с каждым клиентом.</pre>
+        </div>
+
+        <div class="section-block">
+            <h2>SECTION_02: ACCEPTANCE</h2>
+            <p>ПРИЕМКА И ДИАГНОСТИКА (HARDWARE CHECK)</p>
+            <ul class="list-style">
+                <li>Первичный осмотр: Перед началом работ
+                     мастер проводит обязательный осмотр устройства.
+                      Все внешние дефекты (царапины, сколы, отсутствие винтов)
+                       фиксируются в цифровом акте.</li>
+                <li>Диагностика: Стоимость диагностики составляет 200₽.
+                     В случае продолжения работ и заказа ремонта у Исполнителя,
+                      диагностика становится бесплатной (0₽).</li>
+                <li>Скрытые повреждения: Исполнитель не несет ответственности
+                     за выход из строя компонентов, имевших скрытые микротрещины,
+                      следы залития или некачественного предыдущего ремонта,
+                       которые проявились в процессе стандартных сервисных манипуляций.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2>SECTION_03: WARRANTY</h2>
+            <pre>(УВАЖАЕМЫЕ КЛИЕНТЫ ГАРАНТИЯ НА ЛЮБЫЕ
+                 ФИЗИЧЕСКИЕ РАБОТЫ КОТОРЫЕ ТРЕБУЮТ РАБОТЫ РУКАМИ
+                  (Обслуживание, сборка и т.д.) ДЕЙСТВУЕТ ДО 14.08.2026)</pre>
+           <ul class="list-style">
+           <li>Аппаратная часть (Hardware): Гарантия на качество сборки,
+             кабель-менеджмент и установку комплектующих — 30 календарных дней.</li>
+             <li>Программная часть (Software):
+                 Гарантия на стабильную работу ОС
+                  и драйверов — 7 дней.
+                   Мы не несем ответственности за работу
+                    системы после установки Заказчиком
+                     нелицензионного ПО, изменения критических
+                      настроек реестра или заражения вирусами.</li>
+                      <li>Комплектующие: Гарантию на сами детали
+                         (процессор, видеокарта и т.д.) предоставляет магазин-продавец.
+                          Исполнитель помогает в диагностике брака,
+                           но не меняет бракованные детали за свой счет.</li>
+                      </ul>
+        </div>
+<div class="section-block">
+    <h2>SECTION_04: КОНФИДЕНЦИАЛЬНОСТЬ (DATA PRIVACY)</h2>
+    <pre>Мы понимаем ценность личной информации. Cortex Repair гарантирует:
+
+Полный отказ от просмотра личных фото, видео и документов Заказчика.
+
+Запрет на копирование любой информации с накопителей клиента.
+
+По запросу Заказчика работа может проводиться в его присутствии
+ (для простых операций) или с предоставлением видеоотчета этапов сборки.</pre>
+
+<div class="section-block">
+    <h2>SECTION_05: ХРАНЕНИЕ И ОПЛАТА (FINAL STEPS)</h2>
+    <ul class="list-style">
+        <li>Оплата: Производится в полном объеме после демонстрации работоспособности устройства.</li>
+        <li>Сроки: Заказчик обязуется забрать оборудование
+             в течение 3-х дней после уведомления о готовности.
+              Начиная с 8-го дня, стоимость хранения составляет 100₽/сутки.
+               Через 30 дней оборудование считается невостребованным.</li>
+    </ul>
+</div>
+
+</div>
+                    
+        </div>
+
+</body>
+</html>
